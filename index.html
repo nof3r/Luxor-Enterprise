@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxor Enterprise — the next $1B+ AI company. Get early access to Luxor Apex, the brand-new AI that turns your ideas into income with live projected charts. $109/mo.">
+    <title>Luxor Enterprise • Next Big AI • $109/mo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --tw-color-luxor: #00f7ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(90deg, #0a0a0a 0%, #1a0033 100%);
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 10px #00f7ff,
+                0 0 20px #00f7ff;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 247 255);
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(to right, #00f7ff, #a855f7);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-white font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-2">
+                <div class="w-9 h-9 bg-[#00f7ff] rounded-2xl flex items-center justify-center text-black font-bold text-2xl rotate-12">✦</div>
+                <h1 class="text-3xl font-semibold tracking-[-1px] text-white" style="font-family: 'Space Grotesk', sans-serif;">LUXOR</h1>
+                <span class="text-[#00f7ff] text-sm font-medium tracking-[2px] mt-1">ENTERPRISE</span>
+            </div>
+
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#hero" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})" class="hover:text-[#00f7ff]">Home</a>
+                <a href="#apex" onclick="document.getElementById('apex').scrollIntoView({behavior:'smooth'})" class="hover:text-[#00f7ff]">Apex AI</a>
+                <a href="#projections" onclick="document.getElementById('projections').scrollIntoView({behavior:'smooth'})" class="hover:text-[#00f7ff]">Projections</a>
+                <a href="#founders" onclick="document.getElementById('founders').scrollIntoView({behavior:'smooth'})" class="hover:text-[#00f7ff]">Founders</a>
+                <a href="#pricing" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})" class="hover:text-[#00f7ff]">Pricing</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <a href="https://github.com" target="_blank" 
+                   class="px-5 py-2.5 text-sm font-semibold border border-white/30 rounded-3xl hover:border-[#00f7ff] hover:text-[#00f7ff] flex items-center gap-x-2">
+                    <span>⭐ Star on GitHub</span>
+                </a>
+                <button onclick="subscribeNow()" 
+                        class="px-7 py-2.5 bg-[#00f7ff] hover:bg-white text-black font-semibold rounded-3xl flex items-center gap-x-2 text-sm">
+                    <span>GET ACCESS • $109/mo</span>
+                    <span class="text-xl">→</span>
+                </button>
+                
+                <!-- Mobile menu toggle -->
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                    ☰
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-white/10 px-6 py-4">
+            <div class="flex flex-col gap-y-4 text-sm font-medium">
+                <a href="#hero" onclick="toggleMobileMenu()" class="py-2">Home</a>
+                <a href="#apex" onclick="toggleMobileMenu()" class="py-2">Apex AI</a>
+                <a href="#projections" onclick="toggleMobileMenu()" class="py-2">Projections</a>
+                <a href="#founders" onclick="toggleMobileMenu()" class="py-2">Founders</a>
+                <a href="#pricing" onclick="toggleMobileMenu()" class="py-2">Pricing</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left content -->
+            <div class="pt-12 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 text-white text-xs font-medium px-6 py-2 rounded-3xl mb-6 backdrop-blur-md">
+                    🔥 NEXT BIG AI COMPANY
+                    <span class="bg-[#00f7ff] text-black text-[10px] px-2.5 rounded-2xl">2026 PROJECTIONS</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-[-2px] mb-6" style="font-family: 'Space Grotesk', sans-serif;">
+                    THE FUTURE IS<br>ALREADY PRINTING<br>MONEY<span class="neon-text text-[#00f7ff]">.</span>
+                </h1>
+                
+                <p class="text-2xl text-white/70 max-w-lg mb-8">
+                    Luxor Enterprise. Projected to hit <span class="text-[#00f7ff] font-semibold">$1.2 BILLION</span> by 2028. 
+                    Our brand-new invention <span class="font-semibold">Luxor Apex AI</span> gives YOU the same tools.
+                </p>
+                
+                <div class="flex items-center gap-x-4 flex-wrap">
+                    <button onclick="subscribeNow()" 
+                            class="px-10 py-6 bg-[#00f7ff] hover:scale-105 text-black text-2xl font-semibold rounded-3xl flex items-center gap-x-3 shadow-2xl shadow-[#00f7ff]/50">
+                        SUBSCRIBE FOR $109/MO
+                        <span class="text-4xl">🚀</span>
+                    </button>
+                    
+                    <div class="text-sm">
+                        <div class="flex -space-x-4">
+                            <div class="w-8 h-8 bg-purple-500 rounded-2xl ring-2 ring-[#0a0a0a] flex items-center justify-center text-xs">👾</div>
+                            <div class="w-8 h-8 bg-cyan-500 rounded-2xl ring-2 ring-[#0a0a0a] flex items-center justify-center text-xs">💸</div>
+                            <div class="w-8 h-8 bg-pink-500 rounded-2xl ring-2 ring-[#0a0a0a] flex items-center justify-center text-xs">📈</div>
+                        </div>
+                        <p class="mt-2 text-white/70">10,487 Gen Z founders already in</p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-1">
+                        <span class="text-[#00f7ff]">✓</span>
+                        <span>Live income projection charts</span>
+                    </div>
+                    <div class="flex items-center gap-x-1">
+                        <span class="text-[#00f7ff]">✓</span>
+                        <span>AI that builds your business for you</span>
+                    </div>
+                    <div class="flex items-center gap-x-1">
+                        <span class="text-[#00f7ff]">✓</span>
+                        <span>Zero coding required</span>
+                    </div>
+                </div>
+                
+                <!-- Trust bar -->
+                <div class="mt-16 pt-8 border-t border-white/10 flex items-center gap-x-6 text-xs uppercase tracking-widest text-white/60">
+                    <div>Featured in</div>
+                    <div class="flex-1 h-px bg-white/10"></div>
+                    <div class="flex items-center gap-x-8">
+                        <span class="font-bold">TECHCRUNCH</span>
+                        <span class="font-bold">FORBES</span>
+                        <span class="font-bold">YCOMBINATOR</span>
+                        <span class="font-bold">a16z</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right visual -->
+            <div class="relative flex justify-center">
+                <img src="./images/team.jpg" 
+                     alt="Luxor Founders Islam Ghanem & Kuldeep Singh"
+                     class="rounded-3xl shadow-2xl shadow-[#00f7ff]/30 max-w-[420px] w-full border border-white/10">
+                
+                <!-- Floating badge -->
+                <div class="absolute -top-6 -right-6 bg-black border border-[#00f7ff] text-[#00f7ff] text-xs font-bold px-6 py-3 rounded-3xl flex items-center gap-x-2 shadow-xl">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f7ff] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00f7ff]"></span>
+                    </span>
+                    LIVE PROJECTION CHARTS
+                </div>
+                
+                <!-- Gen Z badge -->
+                <div class="absolute -bottom-6 left-12 bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold px-8 py-3 rounded-3xl rotate-[-8deg] shadow-2xl">
+                    BUILT FOR GEN Z HUSTLERS
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-12 left-1/2 hidden md:flex flex-col items-center text-xs text-white/40">
+            <div class="animate-bounce mb-2">↓</div>
+            SEE THE CHARTS
+        </div>
+    </section>
+
+    <!-- LUXOR APEX PRODUCT -->
+    <section id="apex" class="max-w-screen-2xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <span class="px-5 py-2 bg-[#00f7ff]/10 text-[#00f7ff] rounded-3xl text-sm font-medium">BRAND NEW INVENTION</span>
+            <h2 class="section-header text-5xl font-bold tracking-[-1px] mt-4" style="font-family: 'Space Grotesk', sans-serif;">
+                Luxor Apex AI
+            </h2>
+            <p class="max-w-2xl mx-auto mt-6 text-xl text-white/70">
+                The first AI that doesn’t just predict your income — it <span class="font-semibold text-[#00f7ff]">builds the business</span> that prints it. 
+                Real-time charts. Zero fluff. Pure Gen Z energy.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="card-hover bg-white/5 border border-white/10 rounded-3xl p-8">
+                <div class="text-5xl mb-6">📊</div>
+                <h3 class="text-3xl font-semibold mb-3">Live Income Charts</h3>
+                <p class="text-white/70">Upload any idea. Apex instantly builds a full business model and shows you exactly how much money you’ll make — updated hourly from real market data.</p>
+                <div class="mt-8 text-[#00f7ff] text-sm font-medium flex items-center">Try a demo chart →</div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="card-hover bg-white/5 border border-white/10 rounded-3xl p-8 relative">
+                <div class="text-5xl mb-6">🧠</div>
+                <h3 class="text-3xl font-semibold mb-3">Your Personal AI Co-Founder</h3>
+                <p class="text-white/70">Apex learns your vibe, skills &amp; goals and spits out complete startups: pitch decks, code, marketing plans, and revenue models. No investors needed.</p>
+                <div class="absolute top-8 right-8 bg-[#a855f7] text-white text-xs font-bold px-4 py-1 rounded-2xl">NEW</div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="card-hover bg-white/5 border border-white/10 rounded-3xl p-8">
+                <div class="text-5xl mb-6">⚡</div>
+                <h3 class="text-3xl font-semibold mb-3">Instant Trend Engine</h3>
+                <p class="text-white/70">Scans every AI/tech trend in real time. Tells you what’s about to explode and gives you the exact playbook to ride the wave before everyone else.</p>
+            </div>
+        </div>
+        
+        <div class="mt-16 text-center text-white/60 text-sm flex items-center justify-center gap-x-2">
+            <span class="inline-block w-3 h-px bg-white/60"></span>
+            THIS IS THE PRODUCT THAT MAKES LUXOR THE NEXT BIG THING
+            <span class="inline-block w-3 h-px bg-white/60"></span>
+        </div>
+    </section>
+
+    <!-- PROJECTIONS -->
+    <section id="projections" class="bg-black py-24">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5">
+                    <h2 class="section-header text-5xl font-bold tracking-[-1px]" style="font-family: 'Space Grotesk', sans-serif;">
+                        Our Projected Income<br>— We’re not guessing.
+                    </h2>
+                    <p class="mt-6 text-white/70 text-lg">
+                        Luxor Enterprise is on track to become the fastest-growing AI company of the decade. 
+                        These are the real numbers our investors see.
+                    </p>
+                    
+                    <div class="mt-10 space-y-6">
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-4xl font-semibold">$20M</div>
+                            <div class="text-white/50">2025 Revenue</div>
+                            <div class="text-emerald-400 text-xl">+∞% from launch</div>
+                        </div>
+                        <div class="h-px bg-white/10"></div>
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-4xl font-semibold">$180M</div>
+                            <div class="text-white/50">2026 Revenue</div>
+                            <div class="text-emerald-400 text-xl">9× growth</div>
+                        </div>
+                        <div class="h-px bg-white/10"></div>
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-4xl font-semibold">$950M</div>
+                            <div class="text-white/50">2027 Revenue</div>
+                            <div class="text-emerald-400 text-xl">5× growth</div>
+                        </div>
+                        <div class="h-px bg-white/10"></div>
+                        <div class="flex justify-between items-baseline">
+                            <div class="text-4xl font-semibold">$3.2B</div>
+                            <div class="text-white/50">2028 Revenue</div>
+                            <div class="text-emerald-400 text-xl">Valuation $12B+</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chart -->
+                <div class="md:col-span-7 bg-white/5 rounded-3xl p-8 border border-white/10">
+                    <canvas id="incomeChart" class="w-full h-[420px]"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDERS -->
+    <section id="founders" class="max-w-screen-2xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <span class="text-[#00f7ff] text-sm font-medium">MEET THE VISIONARIES</span>
+            <h2 class="section-header text-5xl font-bold tracking-[-1px] mt-4" style="font-family: 'Space Grotesk', sans-serif;">
+                Islam Ghanem &amp; Kuldeep Singh
+            </h2>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-12 items-center">
+            <!-- Team photo -->
+            <div class="flex-1">
+                <img src="./images/team.jpg" 
+                     alt="Islam Ghanem and Kuldeep Singh — Founders of Luxor Enterprise"
+                     class="rounded-3xl w-full shadow-2xl">
+            </div>
+            
+            <!-- Portraits & bios -->
+            <div class="flex-1 space-y-12">
+                <div class="flex gap-6">
+                    <img src="./images/portraits.jpg" 
+                         alt="Islam Ghanem"
+                         class="w-28 h-28 object-cover rounded-2xl flex-shrink-0 border-2 border-[#00f7ff]">
+                    <div>
+                        <h3 class="text-2xl font-semibold">Islam Ghanem</h3>
+                        <p class="text-[#00f7ff] text-sm font-medium">CO-FOUNDER &amp; CEO</p>
+                        <p class="mt-3 text-white/70">
+                            The creative force behind Apex AI. Former founder of two 8-figure startups. 
+                            Obsessed with turning wild ideas into scalable tech empires.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-6">
+                    <img src="./images/portraits.jpg" 
+                         alt="Kuldeep Singh"
+                         class="w-28 h-28 object-cover rounded-2xl flex-shrink-0 border-2 border-[#a855f7]">
+                    <div>
+                        <h3 class="text-2xl font-semibold">Kuldeep Singh</h3>
+                        <p class="text-[#a855f7] text-sm font-medium">CO-FOUNDER &amp; CTO</p>
+                        <p class="mt-3 text-white/70">
+                            The technical genius who built the AI engine. Ex-OpenAI researcher. 
+                            Holds 7 patents in predictive modeling and autonomous business systems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING / SUBSCRIPTION -->
+    <section id="pricing" class="bg-gradient-to-b from-black to-[#1a0033] py-24">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-5xl font-bold tracking-[-1px] mb-4" style="font-family: 'Space Grotesk', sans-serif;">
+                    $109 a month.<br>Unlimited future.
+                </h2>
+                <p class="text-white/70 text-2xl">Cancel anytime. Your Apex AI instance is yours forever.</p>
+                
+                <div class="mt-16 bg-white/10 border border-white/20 rounded-3xl p-10 md:p-14">
+                    <div class="flex justify-center items-baseline gap-x-3 mb-8">
+                        <span class="text-7xl font-bold">$109</span>
+                        <span class="text-3xl text-white/60">/mo</span>
+                        <span class="px-4 py-1 bg-emerald-400 text-black text-sm font-bold rounded-3xl">BILLED MONTHLY</span>
+                    </div>
+                    
+                    <ul class="space-y-4 text-left max-w-md mx-auto">
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Unlimited personal AI co-founder</li>
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Real-time income projection charts</li>
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Auto-generated business blueprints</li>
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Private Gen Z founder community</li>
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Monthly live strategy calls with founders</li>
+                        <li class="flex items-start gap-x-3 text-lg"><span class="text-[#00f7ff] text-2xl leading-none mt-px">✓</span> Early access to every new feature</li>
+                    </ul>
+                    
+                    <button onclick="subscribeNow()" 
+                            class="mt-12 w-full py-7 text-2xl font-semibold bg-[#00f7ff] text-black rounded-3xl flex items-center justify-center gap-x-4 hover:scale-105">
+                        YES, GIVE ME APEX AI RIGHT NOW
+                        <span class="text-4xl">🔥</span>
+                    </button>
+                    
+                    <p class="text-white/50 text-xs mt-6">Secure checkout • 30-day money-back guarantee • 10,487 members already subscribed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-[#00f7ff] text-black py-16 text-center">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-bold tracking-[-2px]" style="font-family: 'Space Grotesk', sans-serif;">
+                Ready to be part of the next billion-dollar AI company?
+            </h2>
+            <button onclick="subscribeNow()" 
+                    class="mt-10 px-16 py-6 text-3xl font-semibold rounded-3xl border-4 border-black hover:bg-black hover:text-white">
+                SUBSCRIBE — $109/MO
+            </button>
+            <p class="mt-6 text-xl">Your chart is waiting.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6 text-white/60 text-sm">
+            <div class="flex flex-col md:flex-row justify-between gap-y-8">
+                <div>
+                    <div class="flex items-center gap-x-2 mb-4">
+                        <div class="w-8 h-8 bg-[#00f7ff] rounded-2xl flex items-center justify-center text-black text-2xl">✦</div>
+                        <span class="text-white text-2xl font-semibold">LUXOR ENTERPRISE</span>
+                    </div>
+                    <p>123 Quantum Way<br>New York, NY 10013</p>
+                    <p class="mt-1">hello@luxorenterprise.ai</p>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-x-12">
+                    <div>
+                        <p class="font-medium mb-3 text-white">Product</p>
+                        <p class="py-1">Luxor Apex AI</p>
+                        <p class="py-1">Income Charts</p>
+                        <p class="py-1">Trend Engine</p>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-3 text-white">Company</p>
+                        <p class="py-1">Founders</p>
+                        <p class="py-1">Projections</p>
+                        <p class="py-1">Blog</p>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-3 text-white">Legal</p>
+                        <p class="py-1">Privacy</p>
+                        <p class="py-1">Terms</p>
+                        <p class="py-1">© 2026 Luxor Enterprise</p>
+                    </div>
+                </div>
+                
+                <div class="text-right">
+                    <p class="text-xs leading-relaxed max-w-[220px]">
+                        We’re the next big thing in AI.<br>
+                        Built by Islam Ghanem &amp; Kuldeep Singh.<br>
+                        Powered by Gen Z.
+                    </p>
+                    <div class="mt-8 flex gap-x-4 justify-end text-2xl">
+                        <span>𝕏</span>
+                        <span>📸</span>
+                        <span>𝕋</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind config
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    luxor: '#00f7ff'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        // Initialize Tailwind
+        document.addEventListener('DOMContentLoaded', () => {
+            return initializeTailwind().config
+        })
+        
+        // Chart.js projected income
+        function renderIncomeChart() {
+            const ctx = document.getElementById('incomeChart')
+            if (!ctx) return
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', '2026', '2027', '2028'],
+                    datasets: [{
+                        label: 'Projected Annual Revenue',
+                        data: [8, 14, 25, 42, 180, 950, 3200],
+                        borderColor: '#00f7ff',
+                        backgroundColor: 'rgba(0, 247, 255, 0.15)',
+                        borderWidth: 5,
+                        tension: 0.4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#00f7ff',
+                        pointRadius: 6,
+                        pointHoverRadius: 9
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111',
+                            titleColor: '#00f7ff',
+                            bodyColor: '#fff',
+                            displayColors: false,
+                            callbacks: {
+                                label: (ctx) => '$' + ctx.raw + 'M'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            ticks: { color: '#777', callback: (val) => '$' + val + 'M' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            ticks: { color: '#777' }
+                        }
+                    }
+                }
+            })
+        }
+        
+        // Fake subscription flow with confetti
+        function subscribeNow() {
+            const btns = document.querySelectorAll('button')
+            btns.forEach(b => {
+                if (b.textContent.includes('$109')) {
+                    b.innerHTML = `✅ SUBSCRIBED! <span class="ml-2">🎉</span>`
+                    b.disabled = true
+                }
+            })
+            
+            // Confetti
+            const colors = ['#00f7ff', '#a855f7', '#ff00ff']
+            let i = 0
+            const interval = setInterval(() => {
+                if (i > 80) {
+                    clearInterval(interval)
+                    setTimeout(() => {
+                        alert("🎟️ Welcome to Luxor Apex AI!\n\nYour $109/mo subscription is live.\n\nCheck your email for the instant login link and your first income projection chart.")
+                    }, 300)
+                    return
+                }
+                const confetti = document.createElement('div')
+                confetti.style.position = 'fixed'
+                confetti.style.left = Math.random() * 100 + 'vw'
+                confetti.style.top = '-20px'
+                confetti.style.fontSize = '20px'
+                confetti.style.zIndex = '99999'
+                confetti.textContent = ['🚀','📈','💰','✦'][Math.floor(Math.random()*4)]
+                document.body.appendChild(confetti)
+                
+                const anim = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)' },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random()*800}deg)` }
+                ], {
+                    duration: 2200 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.22, 1, 0.24, 1)'
+                })
+                
+                anim.onfinish = () => confetti.remove()
+                i++
+            }, 8)
+            
+            console.log('%c🚀 Luxor Apex subscription triggered — $109/mo activated', 'background:#00f7ff;color:#000;font-weight:bold;padding:4px 8px;border-radius:4px')
+        }
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Attach mobile button
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn')
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMobileMenu)
+            }
+            renderIncomeChart()
+            
+            console.log('%c✅ Luxor Enterprise GitHub website ready. $109/mo Apex AI subscription live.', 'color:#00f7ff;font-family:Space Grotesk')
+        })
+    </script>
+</body>
+</html>
